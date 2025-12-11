@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Extension Icons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { color: #667eea; }
+    .icon-preview {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+    .icon-box {
+      display: inline-block;
+      padding: 10px;
+      background: #f5f5f5;
+      border-radius: 8px;
+    }
+    canvas {
+      display: block;
+      margin: 10px auto;
+      border: 2px solid #ddd;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    button:hover {
+      background: #5568d3;
+    }
+    .instructions {
+      background: #fff3cd;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      text-align: left;
+    }
+    .success {
+      background: #d4edda;
+      color: #155724;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 20px 0;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>📖 Create Extension Icons</h1>
+  
+  <div class="instructions">
+    <h3>Instructions:</h3>
+    <ol>
+      <li>Click the "Download All Icons" button below</li>
+      <li>Four PNG files will download automatically</li>
+      <li>Move all 4 files into the <code>icons/</code> folder in your extension directory</li>
+      <li>Reload the extension in Chrome (chrome://extensions/)</li>
+    </ol>
+  </div>
+
+  <div class="icon-preview">
+    <div class="icon-box">
+      <div>16x16</div>
+      <canvas id="canvas16" width="16" height="16"></canvas>
+    </div>
+    <div class="icon-box">
+      <div>32x32</div>
+      <canvas id="canvas32" width="32" height="32"></canvas>
+    </div>
+    <div class="icon-box">
+      <div>48x48</div>
+      <canvas id="canvas48" width="48" height="48"></canvas>
+    </div>
+    <div class="icon-box">
+      <div>128x128</div>
+      <canvas id="canvas128" width="128" height="128"></canvas>
+    </div>
+  </div>
+
+  <button onclick="downloadAll()">📥 Download All Icons</button>
+
+  <div class="success" id="success">
+    ✅ All icons downloaded! Now move them to the icons/ folder.
+  </div>
+
+  <script>
+    function createIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      
+      // Create gradient background
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+      
+      // Draw rounded rectangle
+      const radius = size * 0.15;
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.moveTo(radius, 0);
+      ctx.lineTo(size - radius, 0);
+      ctx.quadraticCurveTo(size, 0, size, radius);
+      ctx.lineTo(size, size - radius);
+      ctx.quadraticCurveTo(size, size, size - radius, size);
+      ctx.lineTo(radius, size);
+      ctx.quadraticCurveTo(0, size, 0, size - radius);
+      ctx.lineTo(0, radius);
+      ctx.quadraticCurveTo(0, 0, radius, 0);
+      ctx.closePath();
+      ctx.fill();
+      
+      // Draw text
+      ctx.fillStyle = 'white';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      
+      const fontSize = size * 0.5;
+      ctx.font = `${fontSize}px Arial`;
+      ctx.fillText('📖', size / 2, size / 2);
+    }
+
+    // Create all icons on page load
+    window.onload = function() {
+      createIcon(document.getElementById('canvas16'), 16);
+      createIcon(document.getElementById('canvas32'), 32);
+      createIcon(document.getElementById('canvas48'), 48);
+      createIcon(document.getElementById('canvas128'), 128);
+    };
+
+    function downloadCanvas(canvas, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function downloadAll() {
+      const sizes = [16, 32, 48, 128];
+      sizes.forEach((size, index) => {
+        setTimeout(() => {
+          const canvas = document.getElementById('canvas' + size);
+          downloadCanvas(canvas, 'icon' + size + '.png');
+        }, index * 300);
+      });
+      
+      setTimeout(() => {
+        document.getElementById('success').style.display = 'block';
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

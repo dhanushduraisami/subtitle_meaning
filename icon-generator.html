@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icon Generator - Subtitle Helper</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .icon-box {
+      text-align: center;
+      padding: 20px;
+      background: #f5f5f5;
+      border-radius: 8px;
+    }
+
+    canvas {
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #5568d3;
+    }
+
+    .controls {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .control-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="color"] {
+      width: 100%;
+      padding: 8px;
+      border: 2px solid #e0e0e0;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .color-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .instructions {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 4px;
+    }
+
+    .instructions h3 {
+      margin-top: 0;
+      color: #856404;
+    }
+
+    .instructions ol {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+
+    .instructions li {
+      margin: 5px 0;
+      color: #856404;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📖 Extension Icon Generator</h1>
+    <p>Create placeholder icons for your Subtitle Language Helper extension</p>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Icon Text (emoji or letters):</label>
+        <input type="text" id="iconText" value="📖" maxlength="2">
+      </div>
+
+      <div class="control-group">
+        <label>Gradient Colors:</label>
+        <div class="color-group">
+          <div>
+            <label>Start Color:</label>
+            <input type="color" id="color1" value="#667eea">
+          </div>
+          <div>
+            <label>End Color:</label>
+            <input type="color" id="color2" value="#764ba2">
+          </div>
+        </div>
+      </div>
+
+      <button onclick="generateIcons()">Generate Icons</button>
+    </div>
+
+    <div class="preview" id="preview">
+      <div class="icon-box">
+        <h3>16x16</h3>
+        <canvas id="icon16" width="16" height="16"></canvas>
+        <button onclick="downloadIcon('icon16', 'icon16.png')">Download</button>
+      </div>
+      <div class="icon-box">
+        <h3>32x32</h3>
+        <canvas id="icon32" width="32" height="32"></canvas>
+        <button onclick="downloadIcon('icon32', 'icon32.png')">Download</button>
+      </div>
+      <div class="icon-box">
+        <h3>48x48</h3>
+        <canvas id="icon48" width="48" height="48"></canvas>
+        <button onclick="downloadIcon('icon48', 'icon48.png')">Download</button>
+      </div>
+      <div class="icon-box">
+        <h3>128x128</h3>
+        <canvas id="icon128" width="128" height="128"></canvas>
+        <button onclick="downloadIcon('icon128', 'icon128.png')">Download</button>
+      </div>
+    </div>
+
+    <button onclick="downloadAll()" style="width: 100%; font-size: 16px; padding: 15px;">
+      📥 Download All Icons
+    </button>
+
+    <div class="instructions">
+      <h3>📋 Instructions:</h3>
+      <ol>
+        <li>Customize the text and colors above</li>
+        <li>Click "Generate Icons" to preview</li>
+        <li>Click "Download All Icons" or download individually</li>
+        <li>Save the downloaded PNG files to the <code>icons/</code> folder</li>
+        <li>Reload your extension in Chrome</li>
+      </ol>
+      <p><strong>Note:</strong> These are placeholder icons. For production, consider creating professional icons using design tools like Figma or Adobe Illustrator.</p>
+    </div>
+  </div>
+
+  <script>
+    // Generate icons on page load
+    window.addEventListener('load', generateIcons);
+
+    function generateIcons() {
+      const text = document.getElementById('iconText').value;
+      const color1 = document.getElementById('color1').value;
+      const color2 = document.getElementById('color2').value;
+
+      [16, 32, 48, 128].forEach(size => {
+        drawIcon(`icon${size}`, size, text, color1, color2);
+      });
+    }
+
+    function drawIcon(canvasId, size, text, color1, color2) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+
+      // Create gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, color1);
+      gradient.addColorStop(1, color2);
+
+      // Draw rounded rectangle background
+      ctx.fillStyle = gradient;
+      roundRect(ctx, 0, 0, size, size, size * 0.15);
+      ctx.fill();
+
+      // Draw text
+      ctx.fillStyle = 'white';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      
+      // Adjust font size based on canvas size
+      const fontSize = size * 0.5;
+      ctx.font = `${fontSize}px Arial, sans-serif`;
+      
+      // For emojis, we need to adjust
+      if (text.match(/[\u{1F300}-\u{1F9FF}]/u)) {
+        ctx.font = `${fontSize * 0.9}px Arial`;
+      }
+      
+      ctx.fillText(text, size / 2, size / 2);
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function downloadIcon(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function downloadAll() {
+      ['icon16', 'icon32', 'icon48', 'icon128'].forEach((id, index) => {
+        setTimeout(() => {
+          downloadIcon(id, `${id}.png`);
+        }, index * 500);
+      });
+    }
+  </script>
+</body>
+</html>

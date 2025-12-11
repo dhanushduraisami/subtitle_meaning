@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subtitle Helper - Options</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .section h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: #667eea;
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    .setting-label {
+      flex: 1;
+    }
+
+    .setting-label strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .setting-label span {
+      display: block;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .setting-control {
+      margin-left: 20px;
+    }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 56px;
+      height: 28px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.3s;
+      border-radius: 28px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #667eea;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(28px);
+    }
+
+    select {
+      padding: 8px 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+      background: white;
+      cursor: pointer;
+      min-width: 150px;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .info-box {
+      background: #f5f5f5;
+      border-left: 4px solid #667eea;
+      padding: 16px;
+      border-radius: 4px;
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .info-box strong {
+      color: #667eea;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .feature-list li {
+      padding: 8px 0;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .feature-list li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #667eea;
+      font-weight: bold;
+    }
+
+    .save-status {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #4caf50;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .save-status.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .keyboard-shortcuts {
+      background: #f9f9f9;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .shortcut-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+
+    .key {
+      background: #667eea;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📖 Subtitle Language Helper</h1>
+      <p>Customize your learning experience</p>
+    </div>
+
+    <div class="content">
+      <!-- General Settings -->
+      <div class="section">
+        <h2>⚙️ General Settings</h2>
+        
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>Enable Extension</strong>
+            <span>Turn the extension on or off globally</span>
+          </div>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="enabledToggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>Auto-pause Video</strong>
+            <span>Automatically pause when clicking a word</span>
+          </div>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="autoPauseToggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Language Settings -->
+      <div class="section">
+        <h2>🌍 Language Settings</h2>
+        
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>Dictionary Language</strong>
+            <span>Select the language for definitions</span>
+          </div>
+          <div class="setting-control">
+            <select id="languageSelect">
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="it">Italian</option>
+              <option value="pt">Portuguese</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Note:</strong> Currently using Free Dictionary API which primarily supports English definitions. Translation features coming in future updates!
+        </div>
+      </div>
+
+      <!-- Platform Settings -->
+      <div class="section">
+        <h2>🎬 Platform Settings</h2>
+        
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>Enable on YouTube</strong>
+            <span>Show clickable words on YouTube videos</span>
+          </div>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="youtubeToggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>Enable on Netflix</strong>
+            <span>Show clickable words on Netflix content</span>
+          </div>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="netflixToggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Section -->
+      <div class="section">
+        <h2>ℹ️ About</h2>
+        
+        <div class="info-box">
+          <p><strong>Subtitle Language Helper</strong> makes language learning easier by turning video subtitles into an interactive dictionary.</p>
+          
+          <ul class="feature-list">
+            <li>Click any word in subtitles for instant definitions</li>
+            <li>Works on YouTube and Netflix</li>
+            <li>Audio pronunciations included</li>
+            <li>Lightweight and privacy-focused</li>
+            <li>No data collection or tracking</li>
+          </ul>
+        </div>
+
+        <div class="keyboard-shortcuts">
+          <strong>Quick Tips:</strong>
+          <div class="shortcut-row">
+            <span>Click any subtitle word</span>
+            <span class="key">Click</span>
+          </div>
+          <div class="shortcut-row">
+            <span>Close definition popup</span>
+            <span class="key">ESC</span>
+          </div>
+          <div class="shortcut-row">
+            <span>Listen to pronunciation</span>
+            <span class="key">🔊</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="save-status" id="saveStatus">
+    ✓ Settings saved!
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
